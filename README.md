@@ -1,44 +1,43 @@
 # Pogodynka
 
-Wpisujesz miasto i widzisz pogodę na teraz oraz prognozę na 5 dni.
+Type in a city and see the current weather plus a 5-day forecast.
 
-Działa tu: https://pogodynka-two.vercel.app/
+Live here: https://pogodynka-two.vercel.app/
 
 <img width="786" height="536" alt="image" src="https://github.com/user-attachments/assets/7015c4c3-9ba4-4ad3-b46b-1b9466c6bfd1" />
 
 <img width="809" height="716" alt="image" src="https://github.com/user-attachments/assets/0c5f2888-e8e5-454c-a11a-7259a094e696" />
 
-## Co potrafi
+## Features
 
-- szuka po nazwie miasta, a jak pasuje kilka miejsc (np. Warszawa w Polsce i w Ohio), daje wybrać
-- "Użyj mojej lokalizacji"
-- przełącznik °C / °F
-- szkielet ładowania, obsługa błędów, własne 404
-- parę testów w Vitest
+- searches by city name, and if several places match (e.g. Warsaw in Poland and in Ohio), lets you pick one
+- "Use my location"
+- °C / °F toggle
+- loading skeleton, error handling, custom 404 page
+- a few tests in Vitest
 
-Dane z [Open-Meteo](https://open-meteo.com/), darmowe i bez klucza API.
+Data comes from [Open-Meteo](https://open-meteo.com/), which is free and needs no API key.
 
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Vitest, Vercel.
 
-## Odpalenie
+## Running locally
 
-```bash
+​```bash
 git clone https://github.com/EepySoldier/pogodynka.git
 cd pogodynka
 npm install
 npm run dev
-```
+​```
 
-Testy: `npm test`.
+Tests: `npm test`.
 
-## Decyzje techniczne
+## Technical decisions
 
-- **Stan w URL-u**: po odświeżeniu nic się nie gubi i można komuś wysłać link
-- **Pogodę pobierają server components**: dane pobiera serwer, więc do przeglądarki trafia mniej JS-a, a Suspense pokazuje w tym czasie szkielet ładowania
-- **Timeout na fetchu**: zapytanie jest przerywane po 8 s, żeby zawieszone API nie blokowało strony w nieskończoność
-- **Cache**: prognoza i tak nie zmienia się co chwilę, więc kilkuminutowe opóźnienie nie przeszkadza, a przy wielu wejściach na tę samą lokalizację nie odpytuję API za każdym razem.
+- **State in the URL**: nothing is lost on refresh, and you can send someone a link
+- **Weather is fetched by server components**: the server fetches the data, so less JS is sent to the browser, and Suspense shows a loading skeleton in the meantime
+- **Fetch timeout**: the request is aborted after 8 s, so a hanging API can't block the page indefinitely
+- **Cache**: the forecast doesn't change every minute anyway, so a delay of a few minutes doesn't matter, and when many people visit the same location I don't hit the API every time.
 
   <img width="514" height="395" alt="image" src="https://github.com/user-attachments/assets/5554b6a9-631c-4813-88e6-b98b08046880" />
-
