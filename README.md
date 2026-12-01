@@ -20,7 +20,7 @@ Data comes from [Open-Meteo](https://open-meteo.com/), which is free and needs n
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Vitest, Vercel.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Vitest.
 
 ## Running locally
 
