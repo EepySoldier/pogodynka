@@ -24,12 +24,12 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Vitest, Vercel.
 
 ## Running locally
 
-​```bash
+```bash
 git clone https://github.com/EepySoldier/pogodynka.git
 cd pogodynka
 npm install
 npm run dev
-​```
+```
 
 Tests: `npm test`.
 
